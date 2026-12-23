@@ -15,6 +15,7 @@ $base = "../";
 require __DIR__ . "/../includes/header.php";
 ?>
 <h2>รายการจอง (<?= count($bookings) ?> รายการ)</h2>
+<p>จองวันนี้: <?= countBookingsByDate($pdo, date("Y-m-d")) ?> รายการ</p>
 <p><a href="menus.php">จัดการเมนู</a> | <a href="logout.php">ออกจากระบบ</a></p>
 <form method="get" class="inline">
   <input name="q" value="<?= e($keyword) ?>" placeholder="ชื่อหรือเบอร์โทร">

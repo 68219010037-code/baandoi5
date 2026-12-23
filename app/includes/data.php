@@ -90,3 +90,9 @@ function getUser(PDO $pdo, string $username): ?array
     $stmt->execute([$username]);
     return $stmt->fetch() ?: null;
 }
+function countBookingsByDate(PDO $pdo, string $date): int
+{
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM bookings WHERE booking_date = ?");
+    $stmt->execute([$date]);
+    return (int) $stmt->fetchColumn();
+}
